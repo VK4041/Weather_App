@@ -4,15 +4,22 @@ const city = document.querySelector("#city");
 const searchBtn = document.querySelector("#search");
 const resultDiv = document.createElement("div");
 const infoLine = document.createElement("p");
+const loading = document.querySelector("#loading");
+
 searchBtn.addEventListener("click", () => handleClick(city.value));
 function handleClick(location) {
   if (location) {
+    loading.showModal();
     console.log(`User searched for ${location}.`);
-    fetchWeatherData(location).catch((err) => {
-      {
-        console.error("Error: ", err);
-      }
-    });
+    fetchWeatherData(location)
+      .then(() => {
+        loading.close();
+      })
+      .catch((err) => {
+        {
+          console.error("Error: ", err);
+        }
+      });
   }
 }
 async function fetchWeatherData(location) {
